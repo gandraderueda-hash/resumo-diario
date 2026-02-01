@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Resumo Diário</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="container-xxl py-3">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2">
+      <div>
+        <div class="brand-title">Resumo Diário</div>
+        <div class="brand-sub">Vendas • Metas • Oportunidades</div>
+      </div>
+
+      <div class="ms-lg-auto small text-white-50" id="infoTopo"></div>
+    </div>
+  </div>
+</header>
+
+<main class="container-xxl my-3">
+
+  <!-- FILTROS -->
+  <section class="panel p-3 p-lg-4 mb-3">
+    <div class="d-flex flex-column gap-3">
+
+      <!-- LOJAS -->
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <div class="me-2 text-muted small fw-semibold">Lojas</div>
+
+        <div class="chips">
+          <button class="chip btn-loja active" data-loja="">TODAS</button>
+          <button class="chip btn-loja" data-loja="BOU">BOU</button>
+          <button class="chip btn-loja" data-loja="CNO">CNO</button>
+          <button class="chip btn-loja" data-loja="ELD">ELD</button>
+          <button class="chip btn-loja" data-loja="IBI">IBI</button>
+          <button class="chip btn-loja" data-loja="SCS">SCS</button>
+          <button class="chip btn-loja" data-loja="SH">SH</button>
+          <button class="chip btn-loja" data-loja="VLO">VLO</button>
+        </div>
+      </div>
+
+      <!-- PERÍODO -->
+      <div class="row g-2 align-items-end">
+
+        <div class="col-12 col-lg-auto">
+          <div class="d-flex gap-2 flex-wrap">
+            <button id="btnOntem" class="btn btn-sm btn-periodo px-3">Ontem</button>
+            <button id="btnMesAnterior" class="btn btn-sm btn-periodo px-3">Mês anterior</button>
+            <button id="btnMesAtual" class="btn btn-sm btn-periodo px-3">Mês atual</button>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <label class="form-label small text-muted mb-1">Início</label>
+          <input type="date" id="inicio" class="form-control form-control-sm">
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <label class="form-label small text-muted mb-1">Fim</label>
+          <input type="date" id="fim" class="form-control form-control-sm">
+        </div>
+
+        <div class="col-12 col-lg-auto">
+          <button id="btnAplicar" class="btn btn-primary btn-sm px-4 w-100 w-lg-auto">
+            Aplicar
+          </button>
+        </div>
+
+        <!-- 🔧 MÊS COMERCIAL ALINHADO NA MESMA LINHA -->
+        <div class="col-12 col-lg-auto ms-lg-auto d-flex align-items-end justify-content-lg-end">
+          <div class="hint small text-muted hint-inline" id="hintData"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KPIs -->
+  <section class="row g-3 mb-3">
+    <div class="col-12 col-md-6 col-xl-3">
+      <div class="kpi">
+        <div class="kpi-label">Acumulado do período</div>
+        <div class="kpi-value" id="acumulado">—</div>
+        <div class="kpi-foot" id="kpiPeriodo">—</div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-3">
+      <div class="kpi">
+        <div class="kpi-label">Atingimento (Ouro)</div>
+        <div class="kpi-value" id="atingOuro">—</div>
+        <div class="kpi-foot">Vendido − Meta Ouro</div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-2">
+      <div class="kpi">
+        <div class="kpi-label">Meta atingida %</div>
+        <div class="kpi-value" id="percOuro">—</div>
+        <div class="kpi-foot" id="textoOuroSmall">—</div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-2">
+      <div class="kpi">
+        <div class="kpi-label">Ticket médio</div>
+        <div class="kpi-value" id="ticket">—</div>
+        <div class="kpi-foot">Acumulado ÷ Vendas</div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-2">
+      <div class="kpi">
+        <div class="kpi-label">Vendas do período</div>
+        <div class="kpi-value" id="vendas">—</div>
+        <div class="kpi-foot" id="kpiMix">—</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAUGES -->
+  <section class="row g-3 mb-3">
+    <div class="col-12 col-lg-6">
+      <div class="panel p-3 p-lg-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div class="panel-title">Meta Ouro</div>
+          <div class="small text-muted" id="textoOuro">—</div>
+        </div>
+
+        <div class="gauge-wrap">
+          <canvas id="gaugeOuro"></canvas>
+          <div class="gauge-center">
+            <div class="gauge-percent" id="gaugeOuroPct">—</div>
+            <div class="gauge-sub">atingido</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="panel p-3 p-lg-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div class="panel-title">Meta Diamante</div>
+          <div class="small text-muted" id="textoDiamante">—</div>
+        </div>
+
+        <div class="gauge-wrap">
+          <canvas id="gaugeDiamante"></canvas>
+          <div class="gauge-center">
+            <div class="gauge-percent" id="gaugeDiamantePct">—</div>
+            <div class="gauge-sub">atingido</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABELA -->
+  <section class="panel p-0 overflow-hidden">
+    <div class="p-3 p-lg-4 border-bottom d-flex flex-column flex-lg-row align-items-lg-center gap-2">
+      <div class="panel-title" id="tituloTabela">Detalhamento do dia</div>
+      <div class="ms-lg-auto small text-muted" id="subTabela">—</div>
+    </div>
+
+    <div class="table-responsive table-wrap">
+      <table class="table table-sm table-modern align-middle m-0">
+        <thead>
+          <tr>
+            <th>Loja</th>
+            <th class="text-end">Valor</th>
+            <th class="text-end">Quantidade</th>
+            <th class="text-end">Vendas</th>
+            <th class="text-end">Oportunidades</th>
+            <th class="text-end">Meta diária</th>
+            <th class="text-end">% meta dia</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyTabela"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="footer-note small text-muted mt-3">
+    Dica: o mês comercial considera o período do dia 26 ao dia 25.
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

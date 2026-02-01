@@ -1,0 +1,163 @@
+:root{
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --border: #e7edf5;
+  --text: #1f2a37;
+  --muted: #6b7280;
+  --brand: #0b3a5a;
+  --chip: #eef6ff;
+  --chipBorder: #cfe6ff;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar{
+  background: linear-gradient(180deg, #0b3a5a 0%, #0a3350 100%);
+  color:#fff;
+}
+
+.brand-title{
+  font-size:22px;
+  font-weight:800;
+}
+.brand-sub{
+  font-size:12px;
+  opacity:.75;
+}
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(16,24,40,.04);
+}
+
+.panel-title{
+  font-weight:800;
+  font-size:16px;
+}
+
+/* ===== BOTÕES DE PERÍODO ===== */
+.btn-periodo{
+  border:1px solid #d7dde8;
+  background:#fff;
+  color:#334155;
+  font-weight:800;
+}
+.btn-periodo.active{
+  background:#0d6efd;
+  border-color:#0d6efd;
+  color:#fff;
+}
+
+/* ===== CHIPS ===== */
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.chip{
+  border:1px solid var(--chipBorder);
+  background:var(--chip);
+  color:#0b3a5a;
+  padding:7px 12px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:12px;
+}
+.chip.active{
+  background:#0d6efd;
+  border-color:#0d6efd;
+  color:#fff;
+}
+
+/* ===== KPIs ===== */
+.kpi{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+}
+.kpi-label{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:700;
+}
+.kpi-value{
+  font-size:22px;
+  font-weight:900;
+}
+.kpi-foot{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* ===== GAUGE ===== */
+.gauge-wrap{
+  position:relative;
+  width:100%;
+  height:220px;
+  display:grid;
+  place-items:center;
+}
+.gauge-center{
+  position:absolute;
+  bottom:34px;
+  text-align:center;
+}
+.gauge-percent{
+  font-size:26px;
+  font-weight:900;
+}
+.gauge-sub{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* ===== TABELA ===== */
+.table-wrap{
+  max-height:520px;
+  overflow:auto;
+}
+.table-modern thead th{
+  position:sticky;
+  top:0;
+  background:#f8fafc;
+  font-size:12px;
+  font-weight:800;
+}
+.table-modern tbody tr:nth-child(odd){
+  background:#fcfdff;
+}
+.row-total{
+  background:#eef2ff;
+  font-weight:900;
+}
+
+/* ===== MÊS COMERCIAL INLINE ===== */
+.hint-inline{
+  display:inline-block;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:420px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:#f3f4f6;
+}
+
+@media (max-width:1200px){
+  .hint-inline{ max-width:320px; }
+}
+
+@media (max-width:992px){
+  .hint-inline{
+    max-width:100%;
+    margin-top:6px;
+  }
+}
